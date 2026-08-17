@@ -6,4 +6,9 @@ func Open(path string) (*Cursor, error) {
 	if err != nil { return nil, err }
 	return &Cursor{f: f}, nil
 }
-func (c *Cursor) Close() error { c.f = nil; return nil }
+func (c *Cursor) Close() error {
+	if c.f == nil { return nil }
+	err := c.f.Close()
+	c.f = nil
+	return err
+}
